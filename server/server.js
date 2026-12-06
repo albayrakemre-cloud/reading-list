@@ -5,6 +5,8 @@ import Author from './models/Author.js';
 import Book from './models/Book.js';
 import { handleRouteError } from './errors.js';
 import { parseListQuery } from './listQuery.js';
+import { requestLogger } from './middleware/logger.js';
+import { validateId } from './middleware/validateId.js';
 
 const PORT = process.env.PORT ?? 3000;
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN ?? 'http://localhost:5173';
@@ -19,6 +21,7 @@ try {
 }
 
 const app = express();
+app.use(requestLogger);
 app.use(cors({ origin: CLIENT_ORIGIN, exposedHeaders: ['X-Total-Count', 'Location'] }));
 app.use(express.json());
 
@@ -34,13 +37,6 @@ const route = (fn) => async (req, res, next) => {
     handleRouteError(err, res, next);
   }
 };
-
-function validateId(req, res, next) {
-  if (!mongoose.isObjectIdOrHexString(req.params.id)) {
-    return res.status(400).json({ error: 'Invalid id' });
-  }
-  next();
-}
 
 const AUTHOR_POPULATE = { path: 'author', select: 'name' }; // JSON'da { id, name }
 
