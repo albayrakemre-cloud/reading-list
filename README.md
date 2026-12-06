@@ -14,10 +14,10 @@ docker compose up -d      # MongoDB 8 on 127.0.0.1:27017, data in the named volu
 ### Server (port 3000)
 ```bash
 cd server
-cp .env.example .env      # then edit values if needed
+cp .env.example .env
 npm install
-npm run seed              # empties both collections and inserts 4 authors and 8 books
-npm run dev               # or: npm start
+npm run seed
+npm run dev
 ```
 
 ### Client (port 5173)
