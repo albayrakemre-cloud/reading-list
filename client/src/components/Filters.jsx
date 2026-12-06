@@ -11,6 +11,7 @@ export default function Filters({ filters, authors, onChange }) {
       </select>
       <select name="read" value={filters.read} onChange={handle}>
         <option value="">Read and unread</option>
+        
         <option value="true">Read</option>
         <option value="false">Unread</option>
       </select>
