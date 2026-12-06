@@ -29,7 +29,7 @@ export default function AuthorsPanel({ authors, onCreate, onDelete }) {
     try {
       await onDelete(id);
     } catch (err) {
-      setError(err); // 409 mesajı burada görünür
+      setError(err);
     } finally {
       setBusyId(null);
     }
