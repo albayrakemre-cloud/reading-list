@@ -23,6 +23,7 @@ export default function BookList({ books, busyId, onToggleRead, onRate, onEdit, 
             {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}
           </select>
           <button onClick={() => onEdit(book)} disabled={busyId === book.id}>Edit</button>
+          
           <button onClick={() => onDelete(book)} disabled={busyId === book.id}>Delete</button>
         </li>
       ))}
