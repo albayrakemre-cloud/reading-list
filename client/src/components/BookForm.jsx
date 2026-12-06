@@ -41,10 +41,10 @@ export default function BookForm({ authors, book = null, onSave, onCancel }) {
       tags: form.tags.split(',').map((t) => t.trim()).filter(Boolean),
     };
     try {
-      await onSave(payload);          // sunucu onaylayınca buraya gelir
-      if (!book) setForm(emptyForm);  // ekleme formunu temizle
+      await onSave(payload);
+      if (!book) setForm(emptyForm);
     } catch (err) {
-      setError(err);                  // sunucu mesajı + details
+      setError(err);
     } finally {
       setSubmitting(false);
     }
