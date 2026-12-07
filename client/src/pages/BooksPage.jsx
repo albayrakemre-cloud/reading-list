@@ -118,8 +118,6 @@ export default function BooksPage() {
       <UserBar />
       <h1>Reading List</h1>
       <StatsPanel stats={stats} />
-      <h1>Reading List</h1>
-      <StatsPanel stats={stats} />
       <Filters filters={filters} authors={authors} onChange={handleFilterChange} />
       <ErrorMessage error={actionError} />
       {loading && <p>Loading…</p>}
