@@ -1,6 +1,9 @@
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { setToken } from './api/request.js';
 import * as authApi from './api/auth.js';
+import { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { setToken, setUnauthorizedHandler } from './api/request.js';
 
 const AuthContext = createContext(null);
 const STORAGE_KEY = 'session';
@@ -27,6 +30,16 @@ export function AuthProvider({ children }) {
     localStorage.removeItem(STORAGE_KEY);
     setSession({ token: null, user: null });
   }, []);
+
+ const navigate = useNavigate();
+
+  useEffect(() => {
+    setUnauthorizedHandler(() => {
+      logout();
+      navigate('/login', { replace: true, state: { message: 'Your session has expired' } });
+    });
+    return () => setUnauthorizedHandler(null);
+  }, [logout, navigate]);
 
   const login = useCallback(async (email, password) => {
     const { token, user } = await authApi.login(email, password);
