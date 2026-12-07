@@ -686,7 +686,7 @@ unkown email: 0.191456
 
 ### 6. Logout
 
-**Experiment:** I logged in on the client, copied the token from the local storage, logged out in the client and sent the old token with curl to `GET /api/me`. The answer was [200 OK].
+**Experiment:** I logged in on the client, copied the token from the local storage, logged out in the client and sent the old token with curl to `GET /api/me`. The answer was 200 OK.
 
 **Answer:** The old token still works, because a JWT is stateless: the server does not remember it and only checks the signature and the expiry time. To really invalidate it the server would need a denylist of token ids, a token version stored on the user, or very short-lived access tokens combined with refresh tokens.
 
