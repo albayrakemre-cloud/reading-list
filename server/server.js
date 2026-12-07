@@ -38,7 +38,7 @@ app.use(cors({ origin: CLIENT_ORIGIN, exposedHeaders: ['X-Total-Count', 'Locatio
 app.use(express.json());
 
 const AUTHOR_FIELDS = ['name', 'born'];
-const BOOK_FIELDS = ['title', 'author', 'year', 'genre', 'read', 'rating', 'tags']; // owner YOK
+const BOOK_FIELDS = ['title', 'author', 'year', 'genre', 'read', 'rating', 'tags'];
 
 const pick = (body, fields) =>
   Object.fromEntries(fields.filter((f) => body && Object.hasOwn(body, f)).map((f) => [f, body[f]]));
