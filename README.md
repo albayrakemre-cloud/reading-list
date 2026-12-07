@@ -649,13 +649,14 @@ When the React client at `http://localhost:5173` calls the API at `http://localh
 
 ### 1. Order
 
-**Experiment:** I moved `app.use(cors(...))` below the line with `requireAuth`, logged in on the client and opened the books page. The browser console showed: [paste the red error text here].
+**Experiment:** I moved `app.use(cors(...))` below the line with `requireAuth`, logged in on the client and opened the books page. The browser console showed: Access to fetch at 'http://localhost:3000/api/auth/login' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+request.js:24  POST http://localhost:3000/api/auth/login net::ERR_FAILED 401 (Unauthorized).
 
 **Answer:** The first request that failed was the `OPTIONS` preflight request. The browser sends it without the `Authorization` header, so `requireAuth` answered 401, and this response had no CORS headers. Because the preflight failed, the browser never sent the real `GET` request. `cors` has to be registered first so that it can answer the preflight.
 
 ### 2. Hashing
 
-**Experiment:** In a scratch script I hashed the same password with cost 10 and cost 14. It took 45 ms cost 10 and 716ms with cost 14.
+**Experiment:** In a scratch script I hashed the same password with cost 10 and cost 14. It took 45 ms with cost 10 and 716 ms with cost 14, which is about 16 times slower, exactly what the factor 2 per cost step predicts.
 
 **Answer:** SHA-256 is very fast, so an attacker who steals the hashes can try billions of guesses per second, and it has no salt. bcrypt is slow on purpose and includes a random salt. Every +1 of the cost factor doubles the time, so cost 14 is about 16 times slower than cost 10. For an attacker this makes every guess more expensive, but for my login route every login also uses more CPU, so a very high cost would make it easy to overload the server.
 
@@ -671,16 +672,7 @@ When the React client at `http://localhost:5173` calls the API at `http://localh
 
 ### 5. Login messages
 
-**Experiment:** I sent the login request five times with a wrong password and five times with an unknown email and measured the time with `curl -w "%{time_total}"`. Wrong password: 0.203411
-0.200923
-0.191294
-0.183062
-0.207377
-unkown email: 0.191456
-0.183627
-0.203618
-0.181535
-0.184192
+**Experiment:** I sent the login request five times with a wrong password and five times with an unknown email and measured the time with `curl -w "%{time_total}"`. Wrong password: 0.203, 0.201, 0.191, 0.183, 0.207 seconds. Unknown email: 0.191, 0.184, 0.204, 0.182, 0.184 seconds.
 
 **Answer:** The status (401), the message (Invalid credentials) and the `WWW-Authenticate: Bearer` header are identical. What could still leak which emails exist is the response time, if the server skipped bcrypt for unknown emails (I prevent this with a dummy hash), and the registration route, whose 409 tells that an email is already registered.
 
