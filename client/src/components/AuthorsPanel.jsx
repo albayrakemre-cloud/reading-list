@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { useAuth } from '../AuthContext.jsx';
 import ErrorMessage from './ErrorMessage.jsx';
 
 export default function AuthorsPanel({ authors, onCreate, onDelete }) {
+  const { user } = useAuth();
   const [name, setName] = useState('');
   const [born, setBorn] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -29,7 +31,7 @@ export default function AuthorsPanel({ authors, onCreate, onDelete }) {
     try {
       await onDelete(id);
     } catch (err) {
-      setError(err);
+      setError(err); // 403 ve 409 mesajları sunucudan gelir
     } finally {
       setBusyId(null);
     }
@@ -42,7 +44,9 @@ export default function AuthorsPanel({ authors, onCreate, onDelete }) {
         {authors.map((a) => (
           <li key={a.id}>
             {a.name}{a.born ? ` (b. ${a.born})` : ''}
-            <button onClick={() => handleDelete(a.id)} disabled={busyId === a.id}>Delete</button>
+            {user.role === 'admin' && (
+              <button onClick={() => handleDelete(a.id)} disabled={busyId === a.id}>Delete</button>
+            )}
           </li>
         ))}
       </ul>

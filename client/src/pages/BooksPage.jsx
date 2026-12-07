@@ -9,6 +9,7 @@ import Pagination from '../components/Pagination.jsx';
 import StatsPanel from '../components/StatsPanel.jsx';
 import AuthorsPanel from '../components/AuthorsPanel.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
+import UserBar from '../components/UserBar.jsx';
 
 const initialFilters = { q: '', genre: '', read: '', author: '', tag: '', sort: 'createdAt', order: 'asc', page: 1 };
 
@@ -114,6 +115,9 @@ export default function BooksPage() {
 
   return (
     <main>
+      <UserBar />
+      <h1>Reading List</h1>
+      <StatsPanel stats={stats} />
       <h1>Reading List</h1>
       <StatsPanel stats={stats} />
       <Filters filters={filters} authors={authors} onChange={handleFilterChange} />
