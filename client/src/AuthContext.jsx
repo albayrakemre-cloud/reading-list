@@ -1,8 +1,6 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react';
-import { setToken } from './api/request.js';
-import * as authApi from './api/auth.js';
-import { useEffect } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import * as authApi from './api/auth.js';
 import { setToken, setUnauthorizedHandler } from './api/request.js';
 
 const AuthContext = createContext(null);
@@ -18,20 +16,20 @@ function loadSession() {
         return { token, user };
       }
     }
-  } catch { /* invalid */ }
+  } catch {
+  }
   return { token: null, user: null };
 }
 
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(loadSession);
+  const navigate = useNavigate();
 
   const logout = useCallback(() => {
     setToken(null);
     localStorage.removeItem(STORAGE_KEY);
     setSession({ token: null, user: null });
   }, []);
-
- const navigate = useNavigate();
 
   useEffect(() => {
     setUnauthorizedHandler(() => {
@@ -57,6 +55,7 @@ export function AuthProvider({ children }) {
     () => ({ user: session.user, token: session.token, login, register, logout }),
     [session, login, register, logout]
   );
+
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
